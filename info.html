@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description"
+    content="A practical guide to the tools IT teams use to build and operate reliable backends.">
+  <title>Backend Toolkit | Engineering Field Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #101827;
+      --panel: #172235;
+      --panel-soft: #1d2b40;
+      --text: #edf3fa;
+      --muted: #a7b5c8;
+      --accent: #70e1c1;
+      --line: #2b3a50;
+      --glow: rgba(112, 225, 193, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, var(--glow), transparent 34rem),
+        var(--page);
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--accent);
+    }
+
+    .hero {
+      max-width: 760px;
+      padding-block: 78px 54px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-block: 14px 18px;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .section {
+      padding-block: 38px 54px;
+    }
+
+    .section-heading {
+      max-width: 660px;
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 8px;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      letter-spacing: -0.035em;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--panel), rgba(23, 34, 53, 0.72));
+    }
+
+    .card-number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 16px;
+      place-items: center;
+      border: 1px solid rgba(112, 225, 193, 0.35);
+      border-radius: 10px;
+      background: var(--glow);
+      color: var(--accent);
+      font-size: 0.83rem;
+      font-weight: 750;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .examples {
+      margin: 0;
+      color: var(--accent);
+      font-size: 0.83rem;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: flow;
+    }
+
+    .step {
+      min-height: 145px;
+      padding: 18px;
+      border-left: 2px solid var(--accent);
+      background: var(--panel);
+      counter-increment: flow;
+    }
+
+    .step::before {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      content: "0" counter(flow);
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .callout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      padding: 26px;
+      border: 1px solid rgba(112, 225, 193, 0.28);
+      border-radius: 16px;
+      background: linear-gradient(120deg, var(--glow), var(--panel));
+    }
+
+    .callout h2 {
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .callout p,
+    .callout li {
+      color: var(--muted);
+    }
+
+    .callout p,
+    .callout ul {
+      margin-bottom: 0;
+    }
+
+    .callout ul {
+      padding-left: 20px;
+    }
+
+    .callout li + li {
+      margin-top: 6px;
+    }
+
+    footer {
+      margin-top: 42px;
+      padding-block: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .callout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        width: min(100% - 28px, 1080px);
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        padding-block: 58px 38px;
+      }
+
+      .grid,
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top">Engineering field guide</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#toolkit">Tool categories</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#impact">Why it matters</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">A practical guide for IT teams</span>
+      <h1 id="page-title">The backend toolkit.</h1>
+      <p>
+        Backend tools turn application code into services people can trust.
+        They help teams build APIs, protect data, ship changes, and understand
+        what is happening in production.
+      </p>
+    </section>
+
+    <section id="toolkit" class="section" aria-labelledby="toolkit-title">
+      <div class="section-heading">
+        <span class="eyebrow">Know your building blocks</span>
+        <h2 id="toolkit-title">Tools by responsibility</h2>
+        <p>
+          Choose tools to solve a real need, fit the team's skills, and work
+          with the system you already operate.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="card-number">01</span>
+          <h3>Language and runtime</h3>
+          <p>
+            Implements business rules and handles requests. A runtime executes
+            the code and manages its dependencies.
+          </p>
+          <p class="examples">Examples: Java, .NET, Node.js, Python, Go</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02</span>
+          <h3>API framework</h3>
+          <p>
+            Organizes routes, validation, authentication, and responses so
+            other services and applications can use your backend.
+          </p>
+          <p class="examples">Examples: Spring Boot, ASP.NET Core, Express</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03</span>
+          <h3>Data storage</h3>
+          <p>
+            Persists application state. Select a database based on data shape,
+            consistency needs, query patterns, and operational constraints.
+          </p>
+          <p class="examples">Examples: PostgreSQL, SQL Server, Redis</p>
+        </article>
+        <article class="card">
+          <span class="card-number">04</span>
+          <h3>Version control</h3>
+          <p>
+            Tracks code history and supports team collaboration, code review,
+            and safe recovery from unwanted changes.
+          </p>
+          <p class="examples">Examples: Git, GitHub, GitLab</p>
+        </article>
+        <article class="card">
+          <span class="card-number">05</span>
+          <h3>Testing and quality</h3>
+          <p>
+            Checks behavior before release. Automated tests catch regressions;
+            linters and formatters keep code consistent.
+          </p>
+          <p class="examples">Examples: JUnit, pytest, xUnit, ESLint</p>
+        </article>
+        <article class="card">
+          <span class="card-number">06</span>
+          <h3>Containers and delivery</h3>
+          <p>
+            Packages services consistently and automates build, test, and
+            deployment steps across environments.
+          </p>
+          <p class="examples">Examples: Docker, GitHub Actions, Kubernetes</p>
+        </article>
+        <article class="card">
+          <span class="card-number">07</span>
+          <h3>Security and secrets</h3>
+          <p>
+            Protects identities, credentials, dependencies, and data. Secrets
+            belong in a managed secret store, not in source code.
+          </p>
+          <p class="examples">Examples: OAuth 2.0, OIDC, secret managers</p>
+        </article>
+        <article class="card">
+          <span class="card-number">08</span>
+          <h3>Monitoring and logs</h3>
+          <p>
+            Makes service health visible. Metrics, structured logs, and traces
+            help teams find and diagnose production problems.
+          </p>
+          <p class="examples">Examples: OpenTelemetry, Grafana, ELK</p>
+        </article>
+        <article class="card">
+          <span class="card-number">09</span>
+          <h3>API exploration</h3>
+          <p>
+            Helps developers inspect endpoints, share API contracts, and
+            reproduce requests without changing application code.
+          </p>
+          <p class="examples">Examples: curl, Postman, OpenAPI</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow" class="section" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <span class="eyebrow">From change to service</span>
+        <h2 id="workflow-title">A healthy delivery loop</h2>
+        <p>
+          A dependable backend process makes each change reviewable,
+          testable, deployable, and observable.
+        </p>
+      </div>
+      <div class="workflow">
+        <div class="step">
+          <strong>Plan and version</strong>
+          <span>Track the change and keep its history in version control.</span>
+        </div>
+        <div class="step">
+          <strong>Build and test</strong>
+          <span>Compile, lint, and run automated checks before merging.</span>
+        </div>
+        <div class="step">
+          <strong>Release safely</strong>
+          <span>Deploy consistently and keep a way to recover.</span>
+        </div>
+        <div class="step">
+          <strong>Observe and improve</strong>
+          <span>Use telemetry and feedback to guide the next change.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="section" aria-labelledby="impact-title">
+      <div class="callout">
+        <div>
+          <span class="eyebrow">The engineering impact</span>
+          <h2 id="impact-title">Tools are important because outcomes are.</h2>
+          <p>
+            The right toolchain helps a backend team deliver reliable
+            functionality while reducing avoidable risk and operational work.
+          </p>
+        </div>
+        <ul>
+          <li>Protect customer data and control access.</li>
+          <li>Find defects earlier and release with confidence.</li>
+          <li>Scale services and keep deployments repeatable.</li>
+          <li>Diagnose incidents using useful operational evidence.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    A technology-neutral starting point for backend engineering teams.
+    Examples are illustrative; choose tools to match your requirements.
+  </footer>
+</body>
+</html>
