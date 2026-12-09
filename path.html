@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical backend development learning roadmap.">
+  <title>Backend Developer Roadmap</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101827;
+      --card: #172235;
+      --text: #edf3fa;
+      --muted: #a7b5c8;
+      --accent: #70e1c1;
+      --line: #2b3a50;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 0, #70e1c11c, transparent 34rem), var(--bg);
+      color: var(--text);
+      font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .wrap { width: min(940px, calc(100% - 36px)); margin: auto; }
+    header { padding: 60px 0 34px; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    a { color: var(--accent); }
+    nav a { text-decoration: none; }
+    .tag { color: var(--accent); font-size: .8rem; letter-spacing: .12em; }
+    h1 { margin: 10px 0; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; }
+    header p, .intro { max-width: 680px; color: var(--muted); }
+    section { padding: 24px 0; }
+    h2 { margin-bottom: 8px; }
+    .intro { margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    article {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    h3 { margin: 0 0 10px; }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li + li { margin-top: 5px; }
+    .note {
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent);
+      background: #172235;
+      color: var(--muted);
+    }
+    footer { margin-top: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Page sections">
+      <a href="#start">Starting out</a>
+      <a href="#growth">2+ years</a>
+      <a href="#practice">Practice plan</a>
+    </nav>
+    <p class="tag">BACKEND ENGINEERING · LEARNING PATH</p>
+    <h1>Build skills that ship.</h1>
+    <p>
+      A focused roadmap for backend developers. Learn fundamentals first;
+      progress by building, testing, deploying, and improving real services.
+    </p>
+  </header>
+
+  <main class="wrap">
+    <section id="start">
+      <h2>Starting out · 0–2 years</h2>
+      <p class="intro">Aim to build a small, reliable service from end to end.</p>
+      <div class="grid">
+        <article>
+          <h3>Programming foundations</h3>
+          <ul>
+            <li>Learn one language deeply: types, errors, collections, and modules.</li>
+            <li>Use Git, the command line, a debugger, and your package manager.</li>
+            <li>Understand HTTP, JSON, DNS, processes, and basic networking.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>APIs and data</h3>
+          <ul>
+            <li>Build REST APIs with validation and clear error responses.</li>
+            <li>Learn SQL, schema design, joins, indexes, and transactions.</li>
+            <li>Understand authentication, authorization, and password safety.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Quality and operations</h3>
+          <ul>
+            <li>Write unit and integration tests; know what each verifies.</li>
+            <li>Use logs and debugging to trace a request and find a defect.</li>
+            <li>Deploy an app; learn environment config, containers, and CI basics.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Project milestone</h3>
+          <ul>
+            <li>Create a documented API with a database and automated tests.</li>
+            <li>Add authentication, input validation, and sensible error handling.</li>
+            <li>Deploy it and explain how you would diagnose a failure.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="growth">
+      <h2>Growing · 2+ years</h2>
+      <p class="intro">
+        Focus on design trade-offs, production ownership, and making systems
+        dependable as their usage and complexity increase.
+      </p>
+      <div class="grid">
+        <article>
+          <h3>System design</h3>
+          <ul>
+            <li>Design service boundaries, API contracts, and database migrations.</li>
+            <li>Learn caching, queues, retries, idempotency, and consistency.</li>
+            <li>Compare monoliths and services; choose the simpler fit.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Reliability and scale</h3>
+          <ul>
+            <li>Use metrics, structured logs, traces, alerts, and health checks.</li>
+            <li>Profile before optimizing; understand bottlenecks and capacity.</li>
+            <li>Plan for timeouts, graceful failure, backups, and recovery.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Security and delivery</h3>
+          <ul>
+            <li>Apply least privilege; protect secrets and sensitive data.</li>
+            <li>Understand threat modeling, dependency risk, and secure defaults.</li>
+            <li>Improve CI/CD, rollback plans, and safe database changes.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Ownership and teamwork</h3>
+          <ul>
+            <li>Review designs and code; communicate risks and trade-offs clearly.</li>
+            <li>Own services in production and learn from incidents without blame.</li>
+            <li>Document decisions and help teammates grow.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice">
+      <h2>Keep progressing</h2>
+      <div class="note">
+        Pick one skill, apply it to a real project, measure the result, and
+        explain your decisions. Depth in your current stack beats collecting
+        tools. Use job requirements and team feedback to choose what to learn next.
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    A practical guide, not a strict timeline. Keep learning in production.
+  </footer>
+</body>
+</html>
