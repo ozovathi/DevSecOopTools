@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Core Java and Spring Boot interview questions with short answers and practical code proofs.">
+  <title>Java & Spring Interview Questions</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101827; --card:#172235; --text:#edf3fa; --muted:#a7b5c8; --accent:#70e1c1; --line:#2b3a50; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 85% 0,#70e1c11c,transparent 34rem),var(--bg); color:var(--text); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+    .wrap { width:min(980px,calc(100% - 36px)); margin:auto; }
+    header { padding:54px 0 28px; }
+    nav { display:flex; flex-wrap:wrap; gap:18px; }
+    a { color:var(--accent); }
+    nav a { text-decoration:none; }
+    .tag { color:var(--accent); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:10px 0 8px; font-size:clamp(2.2rem,7vw,4.2rem); line-height:1.05; }
+    header p { max-width:700px; color:var(--muted); }
+    section { padding:24px 0; }
+    h2 { margin:0 0 14px; }
+    .qa { display:grid; gap:12px; }
+    article { border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden; }
+    article summary { cursor:pointer; padding:18px 20px; font-weight:700; list-style-position:inside; }
+    article summary::marker { color:var(--accent); }
+    .answer { padding:0 20px 20px; color:var(--muted); }
+    .answer p { margin:8px 0 12px; }
+    pre { margin:10px 0 0; overflow-x:auto; padding:14px; border:1px solid var(--line); border-radius:10px; background:#0d1420; color:#dff8ef; font-size:.88rem; line-height:1.45; }
+    code { font-family:Consolas,"Courier New",monospace; }
+    .proof { color:var(--accent); font-weight:650; }
+    footer { margin-top:18px; padding:22px 0; border-top:1px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Pages">
+      <a href="info.html">Toolkit</a>
+      <a href="path.html">Roadmap</a>
+      <a href="#core">Core Java</a>
+      <a href="#spring">Spring</a>
+    </nav>
+    <p class="tag">Interview Preparation</p>
+    <h1>Java & Spring</h1>
+    <p>Five high-frequency questions per subject. Short answers and executable proof code.</p>
+  </header>
+
+  <main class="wrap">
+    <section id="core">
+      <h2>Core Java · 5 Questions</h2>
+      <div class="qa">
+        <article>
+          <details open>
+            <summary>1. Why must <code>equals()</code> and <code>hashCode()</code> agree?</summary>
+            <div class="answer">
+              <p>Hash collections locate an object using <code>hashCode()</code>, then confirm equality with <code>equals()</code>. Equal objects must therefore return the same hash code.</p>
+<pre><code>record Id(int value) {
+  public static void main(String[] a) {
+    Id x = new Id(7), y = new Id(7);
+    System.out.println(x.equals(y)); // true
+    System.out.println(x.hashCode() == y.hashCode()); // true
+  }
+}</code></pre>
+              <p><span class="proof">Proof:</span> Records implement both contracts correctly; run with JShell or as a Java class.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>2. What is the difference between <code>==</code>, <code>equals()</code>, and identity?</summary>
+            <div class="answer">
+              <p><code>==</code> compares primitive values or reference identity. <code>equals()</code> implements the class's value/content contract.</p>
+<pre><code>String a = new String("java");
+String b = new String("java");
+System.out.println(a == b);       // false
+System.out.println(a.equals(b));  // true</code></pre>
+              <p><span class="proof">Proof:</span> Both references have equal text but are separate objects.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>3. How does <code>HashMap</code> store and retrieve entries?</summary>
+            <div class="answer">
+              <p><code>HashMap</code> uses a key's hash to select a bucket, then compares keys. Average operations are O(1); worst-case bucket behavior is O(n), improved to O(log n) for a Java 8+ treeified bucket.</p>
+<pre><code>Map&lt;String,Integer&gt; m = new HashMap&lt;&gt;();
+m.put("A", 10);
+m.put("A", 20);
+System.out.println(m); // {A=20}</code></pre>
+              <p><span class="proof">Proof:</span> The second put replaces the first value for the equal key.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>4. What is thread safety and how do you create a synchronized value?</summary>
+            <div class="answer">
+              <p>Thread safety means shared state remains consistent under concurrent access. Synchronization or thread-safe types coordinate access.</p>
+<pre><code>AtomicInteger count = new AtomicInteger();
+IntStream.range(0, 1000).parallel().forEach(i -> count.incrementAndGet());
+System.out.println(count.get()); // 1000</code></pre>
+              <p><span class="proof">Proof:</span> <code>incrementAndGet()</code> performs an atomic add, unlike plain <code>i++</code>.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>5. Why use Streams and what must you avoid?</summary>
+            <div class="answer">
+              <p>Streams express data transformations declaratively. A stream is consumable once. Avoid changing shared state inside <code>map</code>/<code>forEach</code>; use collectors or terminal operations.</p>
+<pre><code>List&lt;Integer&gt; result =
+  Stream.of(1, 2, 3, 4).filter(n -> n % 2 == 0)
+        .map(n -> n * 10).toList();
+System.out.println(result); // [20, 40]</code></pre>
+              <p><span class="proof">Proof:</span> On Java 16+, <code>toList()</code> returns an unmodifiable list containing the filtered, transformed values.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="spring">
+      <h2>Spring · 5 Questions</h2>
+      <div class="qa">
+        <article>
+          <details open>
+            <summary>1. What is Inversion of Control in Spring?</summary>
+            <div class="answer">
+              <p>IoC means the Spring container creates and wires objects instead of application code constructing every dependency directly.</p>
+<pre><code>@Component
+class GreetingService {
+  String hello() { return "Hello"; }
+}
+
+@RestController
+class GreetingController {
+  private final GreetingService service;
+  GreetingController(GreetingService service) { this.service = service; }
+
+  @GetMapping("/hello")
+  String hello() { return service.hello(); }
+}</code></pre>
+              <p><span class="proof">Proof:</span> Constructor injection lets Spring supply the <code>GreetingService</code> bean.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>2. When are Spring beans singleton or prototype scoped?</summary>
+            <div class="answer">
+              <p>The default scope is singleton: one bean instance per Spring container. Prototype creates a new instance for each container request.</p>
+<pre><code>@Component
+@Scope("prototype")
+class RequestTask { }</code></pre>
+              <p><span class="proof">Proof:</span> Injecting twice into a prototype lookup can produce distinct instances; singleton beans are shared. Keep prototypes stateless or verify state isolation.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>3. Which dependency-injection style is preferred?</summary>
+            <div class="answer">
+              <p>Constructor injection is preferred because required dependencies are explicit and the object can be immutable. Setter injection is suitable for optional dependencies.</p>
+<pre><code>@Service
+class OrderService {
+  private final PaymentClient client;
+  OrderService(PaymentClient client) { this.client = client; }
+}</code></pre>
+              <p><span class="proof">Proof:</span> With one constructor, Spring injects automatically; <code>final</code> prevents reassignment.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>4. How does Spring Boot externalize configuration?</summary>
+            <div class="answer">
+              <p>Configuration properties bind environment variables or config files to typed objects. Conventional property names map to relaxed environment names.</p>
+<pre><code>@ConfigurationProperties(prefix="app")
+record AppProperties(String name) { }
+
+// application.properties
+// app.name=InterviewApp
+
+// Environment equivalent:
+// APP_NAME=InterviewApp</code></pre>
+              <p><span class="proof">Proof:</span> Enable the binding with <code>@ConfigurationPropertiesScan</code> or <code>@EnableConfigurationProperties(AppProperties.class)</code>; <code>APP_NAME</code> overrides <code>app.name</code>.</p>
+            </div>
+          </details>
+        </article>
+
+        <article>
+          <details>
+            <summary>5. How does <code>@Transactional</code> control database transactions?</summary>
+            <div class="answer">
+              <p>Spring starts a transaction around the method, commits on success, and rolls back for runtime/unchecked exceptions by default. Declared checked exceptions do not trigger rollback by default.</p>
+<pre><code>@Service
+class AccountService {
+  @Transactional
+  void transfer(Account from, Account to, long amount) {
+    from.debit(amount);
+    to.credit(amount);
+  }
+}</code></pre>
+              <p><span class="proof">Proof:</span> If <code>credit()</code> throws unchecked <code>RuntimeException</code>, the debit and credit participate in one transaction and roll back. A Spring-managed proxy must invoke the method.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Facts-first interview reference · Core Java and Spring Boot</footer>
+</body>
+</html>
