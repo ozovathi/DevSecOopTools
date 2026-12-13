@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time-Based Wishes</title>
+  <style>
+    body { min-height:100vh; margin:0; display:grid; place-items:center; background:#101827; color:#edf3fa; font:16px "Segoe UI",sans-serif; }
+    main { padding:40px; text-align:center; }
+    h1 { color:#70e1c1; font-size:clamp(2rem,8vw,4rem); }
+    time { font-size:clamp(2rem,7vw,3.5rem); font-variant-numeric:tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="wish">Hello!</h1>
+    <time id="clock" aria-label="Current local time"></time>
+  </main>
+  <script>
+    const wish = document.getElementById("wish");
+    const clock = document.getElementById("clock");
+
+    function updateTime() {
+      const now = new Date();
+      const hour = now.getHours();
+      wish.textContent = hour < 12 ? "Good morning!" :
+        hour < 17 ? "Good afternoon!" : hour < 21 ? "Good evening!" : "Good night!";
+      clock.textContent = now.toLocaleTimeString();
+      clock.dateTime = now.toISOString();
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+</body>
+</html>
